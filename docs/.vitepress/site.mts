@@ -3,7 +3,7 @@
  * 页面、组件、SEO 都从这里取值，改一次全站生效。
  */
 export const site = {
-  name: 'Liny',
+  name: 'Liny的博客',
   description: 'Liny 的个人博客：记录技术笔记与生活随笔，用最少的成本长期写下去。',
   /** 部署后的主站地址（不含 base），目前使用 GitHub Pages 项目站点 */
   url: 'https://yqlg.github.io',

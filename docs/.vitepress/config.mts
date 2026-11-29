@@ -20,7 +20,6 @@ const DESCRIPTION = site.description
 const analyticsToken = process.env.CF_ANALYTICS_TOKEN || site.analytics.cloudflareToken
 
 const head: HeadConfig[] = [
-  ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
   ['link', { rel: 'apple-touch-icon', href: `${base}avatar.png` }],
   ['link', { rel: 'alternate', type: 'application/rss+xml', title: `${TITLE} · RSS`, href: `${base}feed.xml` }],
   ['meta', { name: 'theme-color', content: '#2f7a63' }],
@@ -97,7 +96,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    siteTitle: TITLE,
+    siteTitle: 'Liny',
 
     nav: [
       { text: '技术小站', link: '/notes/', activeMatch: '^/notes/' },

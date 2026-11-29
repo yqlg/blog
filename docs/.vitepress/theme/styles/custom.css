@@ -108,6 +108,21 @@ html {
    首页
    -------------------------------------------------------------------------- */
 
+/* Hero 暂时留空：没有标题/副标题时不要留下空白块 */
+.VPHero .heading:has(> .name:empty):has(> .text:empty) {
+  display: none;
+}
+
+.VPHero .tagline:empty {
+  display: none;
+}
+
+/* 没有标题时，压缩 hero 上下的留白 */
+.VPHome .VPHero {
+  padding-top: calc(var(--vp-nav-height) + 24px) !important;
+  padding-bottom: 24px !important;
+}
+
 .VPHero .container {
   padding-bottom: 8px;
 }
