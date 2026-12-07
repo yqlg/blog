@@ -24,4 +24,6 @@ features:
     linkText: 看看动态
 ---
 
+<NowDoing />
+
 <LatestPosts section="essays" :limit="3" title="最近动态" more-text="全部动态" more-link="/essays/" />
