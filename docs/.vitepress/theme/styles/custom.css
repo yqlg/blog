@@ -307,6 +307,59 @@ html {
   font-size: 14.5px;
 }
 
+/* 论文精读里的可折叠模块：标题即入口，点开才展开正文 */
+.vp-doc details.custom-block {
+  margin: 18px 0;
+  padding: 0 20px 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
+}
+
+.vp-doc details.custom-block > summary {
+  margin: 0 -20px;
+  padding: 16px 20px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.vp-doc details.custom-block > summary::-webkit-details-marker {
+  display: none;
+}
+
+.vp-doc details.custom-block > summary::after {
+  content: '+';
+  float: right;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+}
+
+.vp-doc details.custom-block[open] > summary::after {
+  content: '−';
+}
+
+.vp-doc details.custom-block > summary:hover {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg);
+}
+
+.vp-doc details.custom-block[open] > summary {
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc details.custom-block > h3 {
+  margin-top: 24px;
+}
+
+.vp-doc details.custom-block > :last-child {
+  margin-bottom: 12px;
+}
+
 .vp-doc .header-anchor {
   color: var(--vp-c-brand-1);
 }
