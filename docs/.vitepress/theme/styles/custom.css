@@ -423,3 +423,11 @@ html.dark .theme-toggle .icon-moon {
   max-width: 760px;
 }
 
+
+/* 右侧目录：标题太长时换行，不要省略号 */
+.VPDocAsideOutline .outline-link {
+  white-space: normal;
+  line-height: 1.5;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
