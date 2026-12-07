@@ -19,6 +19,8 @@ export interface PostMeta {
   tags: string[]
   description: string
   section: Section
+  /** 同一日期内的排序（系列文章用），越小越靠前 */
+  order?: number
   minutes: number
   /** 相对 docs/ 的文件路径，用于编辑链接与调试 */
   file: string
@@ -129,6 +131,7 @@ export function scanPosts(): PostMeta[] {
         tags: tags.map(String),
         description: String(fm.description ?? ''),
         section,
+        order: typeof fm.order === 'number' ? fm.order : undefined,
         minutes: estimateMinutes(source),
         file: rel
       })
@@ -136,8 +139,11 @@ export function scanPosts(): PostMeta[] {
   }
 
   return posts.sort((a, b) => {
-    if (a.date === b.date) return a.title.localeCompare(b.title, 'zh-CN')
-    return a.date < b.date ? 1 : -1
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1
+    const ao = a.order ?? Number.MAX_SAFE_INTEGER
+    const bo = b.order ?? Number.MAX_SAFE_INTEGER
+    if (ao !== bo) return ao - bo
+    return a.title.localeCompare(b.title, 'zh-CN')
   })
 }
 
